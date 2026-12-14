@@ -1,6 +1,8 @@
 # Tideglass Banner
 
 [![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Auliahanna/tideglass-banner-tactics/rank.svg)
+![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/Auliahanna/tideglass-banner-tactics/reward.svg)
 
 A complete, original turn-based tactics game that plays offline in a desktop
 browser from its own files. Low tide: the Ashen Company has seized the
