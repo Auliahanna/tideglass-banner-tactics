@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tideglass Banner — a turn-based tactics game</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d2733'/%3E%3Cpath d='M16 5 L27 16 L16 27 L5 16 Z' fill='%23e8b64c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true">◆</span>
+      <div>
+        <h1>Tideglass Banner</h1>
+        <p>Hold the lighthouse isle against the Ashen Company</p>
+      </div>
+    </div>
+    <div id="battle-status">
+      <div class="status-chip" id="round-chip">Round 1</div>
+      <div class="status-chip" id="phase-chip">Briefing</div>
+      <div class="status-chip" id="objective-chip">Objective: rout the Ashen Company</div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-sound" type="button" title="Toggle sound (M)">♪ Sound on</button>
+      <button id="btn-help" type="button" title="How to play (H)">? Help</button>
+      <button id="btn-restart" type="button" title="Restart the battle (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <section id="initiative-bar" aria-label="Turn order">
+    <span id="initiative-label">Turn order</span>
+    <div id="initiative-track"></div>
+  </section>
+
+  <main id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="768" height="576" aria-label="Tactics grid"></canvas>
+      <div id="banner" hidden></div>
+      <div id="overlay"></div>
+    </div>
+
+    <aside id="side-panel">
+      <section id="unit-card" class="panel-card">
+        <h2 id="unit-name">No unit selected</h2>
+        <p id="unit-class">Click one of your bannerfolk when their turn comes.</p>
+        <div id="unit-hpbar"><div id="unit-hpfill"></div><span id="unit-hptext"></span></div>
+        <dl id="unit-stats"></dl>
+        <p id="unit-ability"></p>
+      </section>
+
+      <section id="preview-card" class="panel-card" hidden>
+        <h2>Combat preview</h2>
+        <div id="preview-body"></div>
+      </section>
+
+      <section id="orders-card" class="panel-card">
+        <h2>Orders</h2>
+        <p id="orders-text">Read the briefing, then begin the battle.</p>
+        <div id="order-buttons">
+          <button id="btn-undo" type="button" disabled>↩ Undo move</button>
+          <button id="btn-wait" type="button" disabled>⏭ Wait / end turn</button>
+        </div>
+        <p id="keys-hint">Mouse: move &amp; attack · Arrows/WASD: cursor · Enter: confirm · Space: wait · Esc: cancel</p>
+      </section>
+
+      <section id="terrain-card" class="panel-card">
+        <h2>Terrain</h2>
+        <ul id="terrain-legend">
+          <li><span class="swatch sw-forest"></span>Forest — move cost 2, +2 defence, shots into it often miss</li>
+          <li><span class="swatch sw-hill"></span>Hill — move cost 2, +1 defence, +1 range &amp; power for shooters</li>
+          <li><span class="swatch sw-shrine"></span>Tide shrine — heals its holder 4 HP each round</li>
+          <li><span class="swatch sw-water"></span>Channel water — impassable</li>
+        </ul>
+      </section>
+
+      <section id="log-card" class="panel-card">
+        <h2>Battle log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span id="force-summary"></span>
+    <span id="seed-label"></span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
